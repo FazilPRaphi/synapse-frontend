@@ -6,27 +6,30 @@ import Analytics from "./pages/Analytics";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider, useAuth } from "./context/AuthContext";
-import './App.css'
+import './index.css';
 
 function AppRoutes() {
   const { user } = useAuth();
   return (
-    <div className="min-h-screen bg-slate-50 selection:bg-red-500/20 text-slate-800 font-sans relative overflow-x-hidden">
-      {/* Decorative Blob for Glassmorphism effect */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-red-400/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-red-500/10 blur-[120px] pointer-events-none" />
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-orange-50/30 to-slate-100 relative overflow-x-hidden font-sans">
 
-      {/* Conditionally render Navbar only if logged in or allow Navbar to handle it */}
+      {/* Decorative Blobs */}
+      <div className="fixed top-[-15%] left-[-8%] w-[45%] h-[45%] rounded-full bg-orange-400/8 blur-[140px] pointer-events-none animate-blob-float" />
+      <div className="fixed bottom-[-15%] right-[-8%] w-[40%] h-[40%] rounded-full bg-orange-500/8 blur-[130px] pointer-events-none animate-blob-float-2" />
+      <div className="fixed top-[40%] right-[5%] w-[20%] h-[20%] rounded-full bg-amber-300/5 blur-[100px] pointer-events-none" />
+
+      {/* Navbar */}
       {user && <Navbar />}
 
-      <div className="p-4 relative z-10 w-full max-w-7xl mx-auto">
+      {/* Page Content */}
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Routes>
           <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
           <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
           <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
         </Routes>
-      </div>
+      </main>
     </div>
   );
 }

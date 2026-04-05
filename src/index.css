@@ -1,3 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: rgba(255, 90, 31, 0.2);
+    color: #ea580c;
+  }
+}
+
+@layer utilities {
+  /* ── Orange Glow Shadows ── */
+  .shadow-orange-glow {
+    box-shadow: 0 0 20px rgba(255, 90, 31, 0.35), 0 4px 16px rgba(255, 90, 31, 0.15);
+  }
+  .shadow-orange-glow-lg {
+    box-shadow: 0 0 40px rgba(255, 90, 31, 0.45), 0 8px 32px rgba(255, 90, 31, 0.2);
+  }
+  .shadow-card {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+  .shadow-card-hover {
+    box-shadow: 0 8px 40px rgba(255, 90, 31, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  /* ── Glassmorphism ── */
+  .glass {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+  .glass-dark {
+    background: rgba(15, 15, 25, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* ── Gradient text ── */
+  .text-gradient-orange {
+    background: linear-gradient(135deg, #FF5A1F 0%, #FF8A50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Orange gradient bg ── */
+  .bg-orange-gradient {
+    background: linear-gradient(135deg, #FF5A1F 0%, #FF8A50 100%);
+  }
+
+  /* ── Soft input ── */
+  .input-soft {
+    @apply bg-white/70 border border-white/60 rounded-2xl px-4 py-3.5 w-full text-slate-700 placeholder-slate-400 text-sm font-medium;
+    @apply focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 focus:bg-white;
+    @apply transition-all duration-200 shadow-sm;
+  }
+
+  /* ── Primary button ── */
+  .btn-primary {
+    @apply bg-orange-gradient text-white font-bold py-3.5 px-6 rounded-2xl w-full;
+    @apply transition-all duration-200 hover:-translate-y-0.5;
+    @apply shadow-orange-glow hover:shadow-orange-glow-lg;
+    @apply border border-orange-400/30;
+    @apply active:translate-y-0 active:scale-[0.98];
+  }
+
+  /* ── Card ── */
+  .card {
+    @apply glass rounded-2xl shadow-card transition-all duration-300;
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+}
+
+/* ── Keyframe animations ── */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 90, 31, 0.3); }
+  50%       { box-shadow: 0 0 40px rgba(255, 90, 31, 0.55); }
+}
+@keyframes spinBorder {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -20px) scale(1.05); }
+  66%  { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+.animate-slide-up     { animation: slideUpFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in      { animation: fadeIn 0.4s ease both; }
+.animate-scale-in     { animation: scaleIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pulse-glow   { animation: pulseGlow 2.5s ease-in-out infinite; }
+.animate-blob-float   { animation: blobFloat 8s ease-in-out infinite; }
+.animate-blob-float-2 { animation: blobFloat 10s ease-in-out infinite reverse; }
+
+/* Staggered delays */
+.delay-75  { animation-delay: 75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-225 { animation-delay: 225ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-375 { animation-delay: 375ms; }
+.delay-450 { animation-delay: 450ms; }
+
+/* Drag & Drop active state */
+.drop-zone-active {
+  border-color: #FF5A1F !important;
+  background: rgba(255, 90, 31, 0.06) !important;
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.15), 0 0 30px rgba(255, 90, 31, 0.1);
+}
+
+/* Confidence bar progress */
+.progress-bar-orange {
+  background: linear-gradient(90deg, #FF5A1F, #FF8A50);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 90, 31, 0.3); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 90, 31, 0.55); }
