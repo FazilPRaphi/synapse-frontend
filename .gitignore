@@ -1,0 +1,80 @@
+
+.env
+.env.*
+!.env.example
+
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+
+# virtual environments
+venv/
+env/
+.venv/
+
+# logs
+*.log
+
+# =========================
+# 🤖 ML / MODEL FILES
+# =========================
+*.h5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.pb
+*.onnx
+
+# large model files (optional — keep if needed)
+# brain_tumor_model.tflite
+
+# =========================
+# ⚛️ FRONTEND (VITE / REACT)
+# =========================
+node_modules/
+dist/
+build/
+
+# vite cache
+.vite/
+
+# =========================
+# 🧪 TEST / COVERAGE
+# =========================
+coverage/
+*.coverage
+
+# =========================
+# 💻 OS FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# 🧰 EDITOR / IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# 🐳 DOCKER (optional)
+# =========================
+docker-compose.override.yml
+
+# =========================
+# 🔥 FIREBASE (OPTIONAL)
+# =========================
+.firebase/
+firestore-debug.log
+
+# =========================
+# 📦 MISC
+# =========================
+*.zip
+*.tar
+*.gz
