@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="./public/favicon.ico" alt="favicon" width="48" height="48" />
+	<img src="./public/Vector.svg" alt="favicon" width="48" height="48" />
 </p>
 
 # Synpase — Frontend (React + Vite)
